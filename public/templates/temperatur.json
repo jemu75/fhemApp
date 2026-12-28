@@ -19,9 +19,6 @@
 			"temp-a-alias:^.+$:%s",
 			"temp-i-NAME::%s"
 		],
-		"imageUrl": [
-			"::images/header_01.png"
-		],
 		"bar": [
 			"::100"
 		]

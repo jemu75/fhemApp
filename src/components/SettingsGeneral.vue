@@ -125,9 +125,15 @@
 
         <v-divider></v-divider>
 
-        <v-list-item :title="$t(preLang + 'darkMode')">
+        <v-list-item :title="$t(preLang + 'design')">
             <template v-slot:append>
-                <v-icon color="info" @click="fhem.help('farbschema')">mdi-help-circle</v-icon>
+                <v-icon color="info" @click="fhem.help('design')">mdi-help-circle</v-icon>
+            </template>
+        </v-list-item>
+        <v-list-item :title="$t(preLang + 'modernDesign')">
+            <template #append>
+                <v-switch v-model="fhem.app.config.header.modernDesign"
+                    :aria-label="$t(preLang + 'modernDesign')" color="success" hide-details density="compact"/>
             </template>
         </v-list-item>
         <v-list-item :lines="mobile ? 'two' : 'one'" :title="$t(preLang + 'darkModeTitle')" :subtitle="$t(preLang + 'darkModeSubTitle')">

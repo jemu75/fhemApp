@@ -19,9 +19,6 @@
 			"light-a-alias:^.+$:%s",
 			"light-i-NAME::%s"
 		],
-		"imageUrl": [
-			"::images/header_01.png"
-		],
 		"bar": [
 			"light-state:on:100",
 			"light-state::0"

@@ -19,9 +19,6 @@
 			"lightscene-a-alias:^.+$:%s",
 			"lightscene-i-NAME::%s"
 		],
-		"imageUrl": [
-			"::images/header_01.png"
-		],
 		"bar": [
 			"::100"
 		]

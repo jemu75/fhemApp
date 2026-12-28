@@ -1,0 +1,22 @@
+{
+  "dark": {
+    "background": "#071520",
+    "surface": "#0D202E",
+    "primary": "#132B3A",
+    "secondary": "#0B1C29",
+    "accent": "#59ED9D",
+    "success": "#59ED9D"
+  },
+  "light": {
+    "background": "#F4F8F7",
+    "on-background": "#192F35",
+    "surface": "#FFFFFF",
+    "on-surface": "#192F35",
+    "primary": "#DCEEE8",
+    "on-primary": "#193E38",
+    "secondary": "#E8F0EE",
+    "on-secondary": "#233F40",
+    "accent": "#11765F",
+    "success": "#11765F"
+  }
+}

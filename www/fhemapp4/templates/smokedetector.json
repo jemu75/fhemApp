@@ -19,9 +19,6 @@
 			"smoke-a-alias:^.+$:%s",
 			"smoke-i-NAME::%s"
 		],
-		"imageUrl": [
-			"::images/header_01.png"
-		],
 		"bar": [
 			"smoke-level:2:n(0):error",
 			"::100"

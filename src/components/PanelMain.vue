@@ -53,9 +53,9 @@
                     <v-col v-if="lvl.level[position]" :cols="getCols(lvl, position)">
                         <component :is="getComponent(lvl.level[position])" :el="lvl[position]" :iconmap="iconmap" :devices="devices" :height="getHeight(lvl, 'level')"></component>
                     </v-col>
-                    <v-divider v-if="showDivider(lvl, position)" vertical></v-divider>
+                    <v-divider v-if="showDivider(lvl, position)" vertical :inset="fhem.modernDesign"></v-divider>
                 </template>
-                <v-divider v-if="showDivider(lvl, 'level')"></v-divider>
+                <v-divider v-if="showDivider(lvl, 'level')" class="panel-row-divider"></v-divider>
             </v-row>
         </v-expand-transition>
     </template>    

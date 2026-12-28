@@ -22,9 +22,6 @@
 			"player-a-alias:^.+$:%s",
 			"player-i-NAME::%s"
 		],
-		"imageUrl": [
-			"::images/header_01.png"
-		],
 		"bar": [
 			"player-presence:^(?!appeared):0:error",
 			"player-transportState:^(?!PLAYING):0",
@@ -124,30 +121,6 @@
 					"player-FavouritesListAlias::%s:set player StartFavourite %v:regExp"
 				]
 			}
-		},
-		{
-			"level": {
-				"mid": "image",
-				"left1": "info",
-				"right2": "info",
-				"show": [
-					"player-currentAlbumArtURL:empty:false",
-					"::true"
-				],
-				"height": [
-					"::350px"
-				]
-			},
-			"mid": {
-				"image": [
-					"player-currentAlbumArtURL::%s"
-				],
-				"size": [
-					"::7"
-				]
-			},
-			"left1": {},
-			"right2": {}
 		}
 	],
 	"info": {

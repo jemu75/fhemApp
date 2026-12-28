@@ -19,9 +19,6 @@
 			"sensor-a-alias:^.+$:%s",
 			"sensor-i-NAME::%s"
 		],
-		"imageUrl": [
-			"::images/header_01.png"
-		],
 		"bar": [
 			"sensor-motion:off:0",
 			"::100"

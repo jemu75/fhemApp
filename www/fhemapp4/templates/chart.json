@@ -22,9 +22,6 @@
 		"title": [
             "chart-a-alias:^.+$:%s",
 			"chart-i-NAME::%s"
-		],
-		"imageUrl": [
-			"::images/header_01.png"
 		]
 	},
 	"main": [

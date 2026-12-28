@@ -3,6 +3,7 @@ import { createPinia } from 'pinia'
 
 import App from './App.vue'
 import router from './router'
+import '@fontsource-variable/inter/wght.css'
 import './assets/main.css'
 
 import '@mdi/font/css/materialdesignicons.css'

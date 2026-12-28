@@ -19,9 +19,6 @@
 			"contact-a-alias:^.+$:%s",
 			"contact-i-NAME::%s"
 		],
-		"imageUrl": [
-			"::images/header_01.png"
-		],
 		"bar": [
 			"contact-state:closed:100",
 			"contact-state::0"

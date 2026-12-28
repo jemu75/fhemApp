@@ -194,7 +194,7 @@
 </script>
 
 <template>
-    <v-card variant="tonal">
+    <v-card :class="{ 'device-panel': fhem.modernDesign }" :variant="fhem.modernDesign ? 'flat' : 'tonal'">
         <v-row no-gutters>
             <v-col v-if="panel.status.bar">
                 <v-progress-linear
@@ -214,10 +214,12 @@
             </v-col>
         </v-row>
 
-        <v-sheet color="primary">
-            <v-img :src="img.url" :gradient="img.url ? fhem.app.header.imageGradient : ''" height="48" cover>
+        <v-sheet color="primary" :class="{ 'panel-heading': fhem.modernDesign }">
                 <v-toolbar color="transparent" density="compact" class="pr-1">
-                    <v-toolbar-title class="text-truncate">{{  title.title  }}</v-toolbar-title>
+                    <template v-if="img.url" #image>
+                        <v-img :src="img.url" :gradient="fhem.app.header.imageGradient" cover/>
+                    </template>
+                    <v-toolbar-title>{{ title.title }}</v-toolbar-title>
                     <template v-slot:append>
                         <div v-if="fhem.app.settings.loglevel > 6">
                             {{  sortby.sortby }}
@@ -253,7 +255,6 @@
                         <v-btn v-if="popoutIdx !== -1" icon="mdi-close" size="small" variant="plain" @click="closePopout"></v-btn>
                     </template>
                 </v-toolbar>        
-            </v-img>
         </v-sheet>
 
         <PanelMain :main="panel.main" :levels="activeLevels" :iconmap="panel.panel.iconmap" :devices="panel.panel.devices"></PanelMain>
@@ -262,7 +263,7 @@
             {{ item.panel.internals }}
         </v-card-text>
 
-        <v-layout style="height:24px">
+        <v-layout v-if="!fhem.modernDesign || [infoLeft1, infoLeft2, infoMid1, infoMid2, infoRight1, infoRight2].some(info => info.text || info.icon)" style="height:24px">
             <v-system-bar color="secondary">
                 <v-icon v-if="infoLeft1.icon" :icon="infoLeft1.icon" :color="infoLeft1.color"></v-icon>
                 <span v-if="infoLeft1.text" :class="getInfoClass('left1')">{{ infoLeft1.text }}</span>

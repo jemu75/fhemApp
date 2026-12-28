@@ -19,9 +19,6 @@
 			"blind-a-alias:^.+$:%s",
 			"blind-i-NAME::%s"
 		],
-		"imageUrl": [
-			"::images/header_01.png"
-		],
 		"bar": [
 			"blind-state:off:0",
 			"blind-pct::%n(0)"

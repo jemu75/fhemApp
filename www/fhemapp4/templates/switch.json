@@ -19,9 +19,6 @@
 			"switch-a-alias:^.+$:%s",
 			"switch-i-NAME::%s"
 		],
-		"imageUrl": [
-			"::images/header_01.png"
-		],
 		"bar": [
 			"switch-state:on:100",
 			"switch-state::0"

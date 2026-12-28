@@ -13,6 +13,7 @@
     "format": "prettier --write src/"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
     "@radial-color-picker/vue-color-picker": "^6.0.0",
     "echarts": "^5.5.0",
     "pinia": "^2.1.7",

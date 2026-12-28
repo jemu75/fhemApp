@@ -1,3 +1,7 @@
+# v4.9.0 (28.12.2026)
+## Settings
+- Switch between the classic and modern interfaces under **Settings → General → Design**. Preview the change immediately and save it for the current FHEMApp instance.
+- Both designs support light and dark mode and honor custom colors. Existing configurations open in the classic design by default.
 # v4.8.1 (12.01.2025)
 ## Button
 - Bugfix for popout command

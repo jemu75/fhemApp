@@ -24,9 +24,6 @@
 			"valve-pct:^.+$:%n(0)",
 			"valve-state:on:100",
             "valve-state::0"
-		],
-		"imageUrl": [
-			"::images/header_01.png"
 		]
 	},
 	"main": [

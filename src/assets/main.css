@@ -4,12 +4,10 @@
   box-sizing: border-box;
   margin: 0;
   position: relative;
-  font-weight: normal;
 }
 
 body {
-  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu,
-    Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   font-size: 15px;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -21,4 +19,125 @@ body {
   -webkit-user-select: none;
   -ms-user-select: none;
   user-select: none;
+}
+
+.modern-design body {
+  --app-font: 'Inter Variable', system-ui, sans-serif;
+  font-family: var(--app-font);
+}
+.modern-design .v-application,
+.modern-design .v-application :is(.text-h1, .text-h2, .text-h3, .text-h4, .text-h5, .text-h6,
+  .text-body-1, .text-body-2, .text-subtitle-1, .text-subtitle-2, .text-caption,
+  .text-overline, .text-button) {
+  font-family: var(--app-font);
+}
+
+.drawer-brand {
+  display: block;
+  width: 75%;
+  max-width: 220px;
+  height: auto;
+  margin: 32px auto;
+  fill: currentColor;
+  font-size: 31px;
+  font-weight: 475;
+}
+
+.v-application .app-drawer,
+.v-application .device-panel {
+  border: 1px solid rgba(var(--v-theme-on-surface), 0.18);
+}
+
+.v-application .app-drawer {
+  border-width: 0 1px 0 0;
+}
+
+.app-drawer .app-navigation {
+  padding: 18px 12px 12px;
+}
+
+.app-navigation .v-list-item {
+  margin-bottom: 4px;
+}
+
+.app-navigation .v-list-item-title {
+  font-weight: 465;
+}
+
+.app-navigation .v-list-item--active .v-list-item-title,
+.app-time {
+  font-weight: 575;
+}
+
+.app-navigation .v-list-item--active > .v-list-item__overlay {
+  opacity: 0.16;
+}
+
+.app-drawer .drawer-version {
+  margin: 0 18px;
+  padding: 16px 8px;
+  border-top: 1px solid currentColor;
+  border-color: rgba(var(--v-theme-on-secondary), 0.22);
+}
+
+.v-toolbar .app-title {
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  font-weight: 625;
+  line-height: 1.25;
+}
+
+.page-title-text,
+.panel-heading .v-toolbar-title__placeholder {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.app-time, .app-date {
+  margin-inline-end: 1rem;
+  font-size: 1.15rem;
+}
+
+.v-container.app-content {
+  padding: clamp(8px, 1vw, 16px);
+}
+
+.v-card.device-panel {
+  border-radius: 10px;
+}
+
+.device-panel .panel-heading {
+  border-bottom: 1px solid rgba(var(--v-theme-on-primary), 0.17);
+}
+
+.panel-heading .v-toolbar__content {
+  /* Vuetify supplies a fixed toolbar height inline. Let wrapped titles set the height. */
+  height: auto !important;
+  min-height: 48px;
+  padding-block: 6px;
+}
+
+.device-panel .panel-row-divider {
+  flex-basis: calc(100% - 24px);
+  margin-inline: 12px;
+}
+
+.device-panel .v-toolbar-title {
+  font-weight: 550;
+  letter-spacing: -0.01em;
+}
+
+.device-panel .text-h6 {
+  font-weight: 510;
+  line-height: 1.35;
+}
+
+.device-panel .panel-detail {
+  color: rgba(var(--v-theme-on-surface), 0.78);
+  font-weight: 400;
+}
+
+.device-panel .v-system-bar span {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
 }

@@ -1,4 +1,5 @@
-import { reactive } from 'vue'
+import { computed, reactive, watch } from 'vue'
+import modernColors from '@/assets/modern-colors.json'
 import { defineStore } from 'pinia'
 import router from '@/router'
 import { useI18n } from 'vue-i18n'
@@ -8,6 +9,9 @@ export const useFhemStore = defineStore('fhem', () => {
     const i18n = useI18n()
     const theme = useTheme()
     const display = useDisplay()
+    const colorModes = ['light', 'dark']
+    const defaultColors = Object.fromEntries(colorModes.map(mode => [mode, { ...theme.themes.value[mode].colors }]))
+    let savedColors = {}
 
     const app = reactive({
         settings: {
@@ -81,6 +85,21 @@ export const useFhemStore = defineStore('fhem', () => {
         updateProgress: false,
         helpURL: 'https://github.com/jemu75/fhemApp/tree/master?tab=readme-ov-file#'        
     })
+
+    const modernDesign = computed(() => app.config.header.modernDesign === true)
+
+    function applyDesignColors() {
+        for (const mode of colorModes) {
+            theme.themes.value[mode].colors = {
+                ...defaultColors[mode],
+                ...(modernDesign.value ? modernColors[mode] : {}),
+                ...savedColors[mode]
+            }
+        }
+        changeDarkMode(theme.global.name.value)
+    }
+
+    watch(modernDesign, applyDesignColors)
 
     const stat = {
         csrf: null,
@@ -181,7 +200,7 @@ export const useFhemStore = defineStore('fhem', () => {
 
     //coreFunction to change darkMode
     function initDarkMode() {
-        let darkMode = window.matchMedia('(prefers-color-scheme: dark')
+        let darkMode = window.matchMedia('(prefers-color-scheme: dark)')
 
         changeDarkMode(darkMode.matches ? 'dark' : 'light')
 
@@ -400,14 +419,14 @@ export const useFhemStore = defineStore('fhem', () => {
             Object.assign(i18n.messages.value[lang], defs)
         }
 
-        //merge themes
-        if(app.config.colors.light) Object.assign(theme.themes.value.light.colors, app.config.colors.light)
-        if(app.config.colors.dark) Object.assign(theme.themes.value.dark.colors, app.config.colors.dark)
+        // A stored config without the switch also resets a discarded design preview.
+        app.config.header.modernDesign = cfg.header?.modernDesign === true
+        savedColors = cfg.colors || {}
         
         //merge header
         Object.assign(app.header, JSON.parse(JSON.stringify(app.config.header)))
         if(app.config.header.defaultRoute && !app.currentView) app.currentView = app.config.header.defaultRoute
-        changeDarkMode(theme.global.name.value)
+        applyDesignColors()
 
         if(!app.noConfig) {
             log(4, 'Config loaded.', cfg)
@@ -1173,5 +1192,5 @@ export const useFhemStore = defineStore('fhem', () => {
     //FHEMApp entryPoint
     router.isReady().then(init())
 
-    return { app, getEl, handleDefs, getIcon, replacer, createSession, request, thread, stringToJson, log, help, changeDarkMode, appUpdate, loadTemplates, createURL }
+    return { app, modernDesign, getEl, handleDefs, getIcon, replacer, createSession, request, thread, stringToJson, log, help, changeDarkMode, appUpdate, loadTemplates, createURL }
 })

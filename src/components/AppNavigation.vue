@@ -21,12 +21,13 @@
 </script>
 
 <template>
-  <template v-for="(item, idx) of items">
+  <template v-for="(item, idx) of items" :key="getPath(item.name)">
     <v-list-item
       v-if="(!item.group || item.group.length < 1) && !isChip"      
       :title="fhem.replacer(item.title, '') || item.name"
       :prepend-icon="item.icon"
-      rounded="pill"
+      :active="fhem.modernDesign && ['devices', 'home'].includes($route.name) && fhem.app.currentView === getPath(item.name)"
+      :rounded="fhem.modernDesign ? 'lg' : 'pill'"
       @click="loadView(idx)"
     />
 
@@ -45,7 +46,7 @@
           v-bind="props"
           :title="fhem.replacer(item.title, '') || item.name"
           :prepend-icon="item.icon"
-          rounded="pill"
+          :rounded="fhem.modernDesign ? 'lg' : 'pill'"
           :key="idx"
         ></v-list-item>
       </template>

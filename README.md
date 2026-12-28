@@ -88,7 +88,18 @@ Nachdem du Einstellungen in **FHEMApp** angepasst hast, müssen diese gespeicher
 ## Kopfzeile
 In den Einstellungen für die Kopfzeile kann die Anzeige für das Datum und die Uhrzeit vom FHEM Server in der Desktopansicht aktiviert werden. Es kann das Navigationsmenü in der Desktopansicht optional ausgeblendet werden und die Anzeige der aktuellen Seite für die mobile Ansicht aktiviert werden. Weiterhin kann ein Hintergrundbild für die Kopfzeile festgelegt werden. Die Verwendung des Farbfilters mit einer [CSS Linear Gradient Definition](https://www.w3schools.com/css/css3_gradients.asp) ermöglicht ein Anpassung des Hintergrundbildes an das festgelegte Farbschema. 
 
-## Farbschema
+<a id="farbschema"></a>
+
+## Design
+
+Ab v4.9.0 findest du unter **Einstellungen → Allgemein → Design** den Schalter **Modernes Design** direkt über **DarkMode über FHEM**. Schalte ihn ein, um die neue Navigation, Schrift und Panelgestaltung auszuprobieren. Schalte ihn aus, um zur klassischen Oberfläche zu wechseln.
+
+Die Vorschau wechselt sofort. Mit dem Diskettensymbol oben rechts speicherst du die Auswahl für die aktuelle FHEMApp-Instanz. Über **Verwerfen** kehrst du zu den zuletzt gespeicherten Einstellungen zurück.
+
+In der JSON-Konfiguration steuert `header.modernDesign` die Auswahl. Mit `true` ist das moderne Design aktiv. Bei `false` oder fehlendem Eintrag öffnet sich die klassische Oberfläche.
+
+### Tag- und Nachtmodus
+
 In **FHEMApp** werden zwei Farbschemen (dunkel und hell) unterstützt. Die einzelnen Farben können für beide Farbschemen wie im Abschnitt [Farben](#farben) beschrieben, angepasst werden. Beim Öffnen von **FHEMApp** wird das Farbschema (dunkel bzw. hell) aus den Einstellungen des Browsers bzw. des Betriebssystems verwendet. Zusätzlich kann das Farbschema wie folgt gesteuert werden.
 1. über den URL-Parameter `dark` (siehe auch [zusätzliche URL-Parameter](#zusätzliche-url-parameter))
 2. über ein FHEM Reading

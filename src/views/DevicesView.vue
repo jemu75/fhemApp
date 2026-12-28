@@ -57,13 +57,30 @@
 </script>
 
 <template>
-  <v-row no-gutters>
-    <v-col :cols="12 / showCols" v-for="col of showCols" :key="col">
-      <v-row no-gutters>
-        <v-col cols="12" v-for="(panel) of view[col]" :key="panel.name" class="pa-1">
-          <PanelCard :panel="panel"/>
-        </v-col>
-      </v-row>
-    </v-col>
-  </v-row>
+  <div class="panel-grid" :class="{ 'classic-grid': !fhem.modernDesign }" :style="{ '--columns': showCols }">
+    <div v-for="col of showCols" :key="col" class="panel-column">
+      <PanelCard v-for="panel of view[col]" :key="panel.name" :panel="panel"/>
+    </div>
+  </div>
 </template>
+
+<style scoped>
+.panel-grid, .panel-column {
+  display: grid;
+  gap: clamp(6px, 0.75vw, 12px);
+  align-content: start;
+}
+.panel-grid {
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+}
+.classic-grid {
+  padding: 4px;
+}
+.classic-grid, .classic-grid .panel-column {
+  gap: 8px;
+}
+.panel-column {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+</style>

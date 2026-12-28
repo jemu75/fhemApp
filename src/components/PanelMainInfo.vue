@@ -51,7 +51,8 @@
         </v-icon>
 
         <v-progress-circular v-if="el.status && !status.linear" 
-            width="4"
+            :width="fhem.modernDesign ? 5 : 4"
+            :size="fhem.modernDesign ? 36 : 32"
             v-model="status.level"
             :color="status.color"
             :reverse="status.reverse">
@@ -65,7 +66,7 @@
             :reverse="status.reverse">
         </v-progress-linear>
 
-        <div :class="el.text2 ? text2.format : text3.format">
+        <div :class="[el.text2 ? text2.format : text3.format, { 'panel-detail': el.text && !el.icon }]">
             <span v-if="el.text2" :class="text2.format">
                 {{ text2.text }}
             </span>

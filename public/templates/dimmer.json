@@ -19,9 +19,6 @@
 			"dimmer-a-alias:^.+$:%s",
 			"dimmer-i-NAME::%s"
 		],
-		"imageUrl": [
-			"::images/header_01.png"
-		],
 		"bar": [
 			"dimmer-state:off:0",
 			"dimmer-pct::%n(0)"
